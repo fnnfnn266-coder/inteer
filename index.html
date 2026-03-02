@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inteer iPhone Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="phone-shell">
+    <header class="app-header">
+      <p class="brand">inteer</p>
+      <h1 id="headerTitle">Today</h1>
+      <p id="dateLabel" class="subtle"></p>
+    </header>
+
+    <section id="todayTab" class="tab-panel active">
+      <div id="dayCards" class="day-cards" aria-label="Week cards"></div>
+
+      <div class="priority-legend">
+        <span><i class="dot default"></i> Default = Notification</span>
+        <span><i class="dot top"></i> Top Priority = Alarm</span>
+      </div>
+
+      <div class="toolbar">
+        <button id="addEventBtn">+ One-time Event</button>
+      </div>
+
+      <form id="eventForm" class="compact-form hidden">
+        <input id="eventName" type="text" placeholder="Event title" required />
+        <div class="inline-grid">
+          <label>Start <input id="eventStart" type="time" value="14:00" required /></label>
+          <label>Length <input id="eventDuration" type="number" value="60" min="20" max="240" step="10" required /></label>
+        </div>
+        <div class="inline-grid">
+          <label>Priority
+            <select id="eventPriority">
+              <option value="default">Default</option>
+              <option value="top">Top Priority</option>
+            </select>
+          </label>
+          <label>Color <input id="eventColor" type="color" value="#aac7ff" /></label>
+        </div>
+        <textarea id="eventNotes" rows="2" placeholder="Notes / checklist"></textarea>
+        <button type="submit">Save Event</button>
+      </form>
+
+      <canvas id="scheduleCanvas" width="340" height="420" aria-label="Daily schedule canvas"></canvas>
+      <p class="hint">Drag blocks to move • drag bottom edge to resize • click to switch priority</p>
+    </section>
+
+    <section id="habitsTab" class="tab-panel">
+      <div class="section-title-row">
+        <h2>Habits</h2>
+        <button id="toggleHabitForm" class="small">+ Add Habit</button>
+      </div>
+
+      <form id="habitForm" class="compact-form hidden">
+        <input id="habitName" type="text" placeholder="Habit name" required />
+        <div class="inline-grid">
+          <label>Start <input id="habitStart" type="time" value="07:30" required /></label>
+          <label>Length <input id="habitDuration" type="number" value="45" min="20" max="180" step="5" required /></label>
+        </div>
+        <fieldset class="days-picker">
+          <legend>Repeat on</legend>
+          <label><input type="checkbox" value="0" /> Sun</label>
+          <label><input type="checkbox" value="1" checked /> Mon</label>
+          <label><input type="checkbox" value="2" checked /> Tue</label>
+          <label><input type="checkbox" value="3" checked /> Wed</label>
+          <label><input type="checkbox" value="4" checked /> Thu</label>
+          <label><input type="checkbox" value="5" /> Fri</label>
+          <label><input type="checkbox" value="6" /> Sat</label>
+        </fieldset>
+        <div class="inline-grid">
+          <label>Priority
+            <select id="habitPriority">
+              <option value="default">Default</option>
+              <option value="top">Top Priority</option>
+            </select>
+          </label>
+          <label>Color <input id="habitColor" type="color" value="#c6efda" /></label>
+        </div>
+        <button type="submit">Save Habit</button>
+      </form>
+
+      <ul id="habitList" class="habit-list"></ul>
+    </section>
+
+    <section id="petTab" class="tab-panel">
+      <h2>Pet & Rewards</h2>
+      <div class="pet-card">
+        <div id="petMood" class="pet-avatar">🐶</div>
+        <p>Current streak: <strong id="streakCount">4 days</strong></p>
+        <p>Points: <strong id="pointCount">0</strong></p>
+        <div class="pet-actions">
+          <button id="feedPetBtn">Buy Food (10)</button>
+          <button id="playPetBtn">Play (+2 mood)</button>
+        </div>
+      </div>
+      <div class="widget-row">
+        <article class="widget">🌤️ Gentle reminder: consistency beats intensity.</article>
+        <article class="widget">📝 Tip: add notes/checklists to events for clarity.</article>
+      </div>
+    </section>
+
+    <section id="aiTab" class="tab-panel">
+      <h2>AI Assistant</h2>
+      <p class="hint">Try: "add dentist at 17:30", "move deep work to 11:00", "delete dentist"</p>
+      <div class="ai-box">
+        <input id="aiInput" type="text" placeholder="Tell inteer what to change..." />
+        <button id="aiSendBtn">Send</button>
+      </div>
+      <ul id="aiLog" class="ai-log"></ul>
+      <div class="integrations">
+        <h3>Calendar Sync</h3>
+        <label><input type="checkbox" checked /> Apple Calendar</label>
+        <label><input type="checkbox" /> Google Calendar</label>
+        <label><input type="checkbox" /> Outlook</label>
+      </div>
+      <div class="focus-tools">
+        <h3>Focus Tools</h3>
+        <button>Start Pomodoro</button>
+        <button>Lock Entertainment Apps</button>
+      </div>
+    </section>
+
+    <nav class="tabbar" aria-label="Bottom tabs">
+      <button data-tab="todayTab" class="active">Today</button>
+      <button data-tab="habitsTab">Habits</button>
+      <button data-tab="petTab">Pet</button>
+      <button data-tab="aiTab">AI</button>
+    </nav>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
